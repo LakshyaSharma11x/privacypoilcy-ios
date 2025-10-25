@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn Python Programming - Privacy Policy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-neon: #00FF88;
+            --secondary-neon: #FF0080;
+            --accent-neon: #00D4FF;
+            --font-size: 16px;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            transition: all 0.3s ease;
+            font-size: var(--font-size);
+            line-height: 1.6;
+        }
+
+        body.dark-mode {
+            background: #0A0A0A;
+            color: #FFFFFF;
+        }
+
+        body.light-mode {
+            background: #FFFFFF;
+            color: #1A1A1A;
+        }
+
+        /* Animated Grid Background */
+        .grid-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.4;
+        }
+
+        body.dark-mode .grid-bg {
+            background-image: 
+                linear-gradient(rgba(0, 255, 136, 0.05) 2px, transparent 2px),
+                linear-gradient(90deg, rgba(0, 255, 136, 0.05) 2px, transparent 2px);
+            background-size: 60px 60px;
+            animation: gridMove 20s linear infinite;
+        }
+
+        body.light-mode .grid-bg {
+            background-image: 
+                linear-gradient(rgba(0, 255, 136, 0.08) 2px, transparent 2px),
+                linear-gradient(90deg, rgba(0, 255, 136, 0.08) 2px, transparent 2px);
+            background-size: 60px 60px;
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { background-position: 0 0; }
+            100% { background-position: 60px 60px; }
+        }
+
+        /* Header */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 1.2rem 3rem;
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid;
+        }
+
+        body.dark-mode header {
+            background: rgba(10, 10, 10, 0.85);
+            border-bottom-color: rgba(0, 255, 136, 0.2);
+        }
+
+        body.light-mode header {
+            background: rgba(255, 255, 255, 0.85);
+            border-bottom-color: rgba(0, 255, 136, 0.3);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary-neon), var(--accent-neon));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .header-controls {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .icon-btn {
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid rgba(0, 255, 136, 0.3);
+            cursor: pointer;
+            padding: 0.7rem;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .icon-btn:hover {
+            background: var(--primary-neon);
+            transform: scale(1.1) rotate(10deg);
+            box-shadow: 0 5px 20px rgba(0, 255, 136, 0.4);
+        }
+
+        /* Font Modal */
+        .font-modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            z-index: 300;
+            padding: 2rem;
+            border-radius: 20px;
+            min-width: 300px;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        body.dark-mode .font-modal {
+            background: #1A1A1A;
+            border: 2px solid rgba(0, 255, 136, 0.3);
+        }
+
+        body.light-mode .font-modal {
+            background: #FFFFFF;
+            border: 2px solid rgba(0, 255, 136, 0.5);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .font-modal.show {
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 1;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 250;
+            display: none;
+        }
+
+        .modal-overlay.show {
+            display: block;
+        }
+
+        .font-slider {
+            width: 100%;
+            margin: 1.5rem 0;
+            height: 6px;
+            border-radius: 10px;
+            outline: none;
+            background: rgba(0, 255, 136, 0.2);
+        }
+
+        .font-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--primary-neon);
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+        }
+
+        .font-slider::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--primary-neon);
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+            border: none;
+        }
+
+        /* Main Content */
+        main {
+            position: relative;
+            z-index: 1;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .page-title {
+            font-size: 3rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary-neon), var(--accent-neon), var(--secondary-neon));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 2rem;
+            animation: titleShine 3s ease-in-out infinite;
+        }
+
+        @keyframes titleShine {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.2); }
+        }
+
+        .content-card {
+            padding: 2.5rem;
+            border-radius: 25px;
+            border: 2px solid;
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        body.dark-mode .content-card {
+            background: rgba(26, 26, 26, 0.8);
+            border-color: rgba(0, 255, 136, 0.3);
+            box-shadow: 0 20px 60px rgba(0, 255, 136, 0.1);
+        }
+
+        body.light-mode .content-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-color: rgba(0, 255, 136, 0.4);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .section {
+            margin-bottom: 2.5rem;
+        }
+
+        .section:last-child {
+            margin-bottom: 0;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--primary-neon);
+        }
+
+        body.light-mode .section-title {
+            background: linear-gradient(135deg, var(--primary-neon), var(--accent-neon));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-content {
+            opacity: 0.85;
+            margin-bottom: 0.8rem;
+        }
+
+        body.light-mode .section-content {
+            opacity: 0.75;
+        }
+
+        .bullet-list {
+            margin-top: 0.8rem;
+            padding-left: 1.5rem;
+            list-style: none;
+        }
+
+        .bullet-list li {
+            margin-bottom: 0.5rem;
+            position: relative;
+        }
+
+        .bullet-list li::before {
+            content: '→';
+            position: absolute;
+            left: -1.5rem;
+            color: var(--primary-neon);
+            font-weight: bold;
+        }
+
+        .highlight-box {
+            background: rgba(0, 255, 136, 0.1);
+            border-left: 4px solid var(--primary-neon);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-top: 1rem;
+        }
+
+        .last-updated {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(0, 255, 136, 0.2);
+            font-style: italic;
+            opacity: 0.7;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 4rem;
+            padding: 2rem;
+            text-align: center;
+            border-top: 2px solid rgba(0, 255, 136, 0.2);
+            opacity: 0.7;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-link {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .footer-link:hover {
+            color: var(--primary-neon);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header {
+                padding: 1rem 1.5rem;
+            }
+
+            main {
+                padding: 2rem 1.5rem;
+            }
+
+            .page-title {
+                font-size: 2rem;
+            }
+
+            .content-card {
+                padding: 1.5rem;
+            }
+
+            .section-title {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body class="dark-mode">
+    <div class="grid-bg"></div>
+
+    <!-- Font Modal -->
+    <div class="modal-overlay" onclick="closeFontModal()"></div>
+    <div class="font-modal">
+        <h3 style="margin-bottom: 1rem;">Adjust Font Size</h3>
+        <p style="opacity: 0.7; margin-bottom: 1rem;">Customize text size for better readability</p>
+        <input type="range" class="font-slider" min="12" max="24" value="16" step="1" oninput="changeFontSize(this.value)">
+        <div style="display: flex; justify-content: space-between; margin-top: 0.5rem; opacity: 0.6;">
+            <span>12px</span>
+            <span id="current-size">16px</span>
+            <span>24px</span>
+        </div>
+        <button class="icon-btn" style="width: 100%; margin-top: 1.5rem; padding: 1rem; background: var(--primary-neon); color: #0A0A0A; font-weight: 700;" onclick="closeFontModal()">Done</button>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <span>🐍</span> Learn Python app
+            </div>
+            <div class="header-controls">
+                <button class="icon-btn" onclick="openFontModal()" title="Font Size">
+                    Aa
+                </button>
+                <button class="icon-btn" onclick="toggleTheme()" title="Toggle Theme">
+                    <span id="theme-icon">☀️</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <h1 class="page-title">Privacy Policy</h1>
+
+        <div class="content-card">
+            <!-- Introduction -->
+            <div class="section">
+                <p class="section-content">
+                    This privacy policy applies to the learnppythonapp app (hereby referred to as "Application") for mobile devices that was created by lakshya sharma (hereby referred to as "Service Provider") as a Free service. This service is intended for use "AS IS".
+                </p>
+            </div>
+
+            <!-- Information Collection and Use -->
+            <div class="section">
+                <h2 class="section-title">Information Collection and Use</h2>
+                <p class="section-content">
+                    The Application collects information when you download and use it. This information may include information such as:
+                </p>
+                <ul class="bullet-list">
+                    <li>Your device's Internet Protocol address (e.g. IP address)</li>
+                    <li>The pages of the Application that you visit, the time and date of your visit, the time spent on those pages</li>
+                    <li>The time spent on the Application</li>
+                    <li>The operating system you use on your mobile device</li>
+                </ul>
+                <p class="section-content" style="margin-top: 1rem;">
+                    The Application does not gather precise information about the location of your mobile device.
+                </p>
+                <p class="section-content" style="margin-top: 1rem;">
+                    The Service Provider may use the information you provided to contact you from time to time to provide you with important information, required notices and marketing promotions.
+                </p>
+                <p class="section-content" style="margin-top: 1rem;">
+                    For a better experience, while using the Application, the Service Provider may require you to provide us with certain personally identifiable information. The information that the Service Provider request will be retained by them and used as described in this privacy policy.
+                </p>
+            </div>
+
+            <!-- Third Party Access -->
+            <div class="section">
+                <h2 class="section-title">Third Party Access</h2>
+                <p class="section-content">
+                    Only aggregated, anonymized data is periodically transmitted to external services to aid the Service Provider in improving the Application and their service. The Service Provider may share your information with third parties in the ways that are described in this privacy statement.
+                </p>
+                <p class="section-content" style="margin-top: 1rem;">
+                    The Service Provider may disclose User Provided and Automatically Collected Information:
+                </p>
+                <ul class="bullet-list">
+                    <li>as required by law, such as to comply with a subpoena, or similar legal process;</li>
+                    <li>when they believe in good faith that disclosure is necessary to protect their rights, protect your safety or the safety of others, investigate fraud, or respond to a government request;</li>
+                    <li>with their trusted services providers who work on their behalf, do not have an independent use of the information we disclose to them, and have agreed to adhere to the rules set forth in this privacy statement.</li>
+                </ul>
+            </div>
+
+            <!-- Opt-Out Rights -->
+            <div class="section">
+                <h2 class="section-title">Opt-Out Rights</h2>
+                <p class="section-content">
+                    You can stop all collection of information by the Application easily by uninstalling it. You may use the standard uninstall processes as may be available as part of your mobile device or via the mobile application marketplace or network.
+                </p>
+            </div>
+
+            <!-- Data Retention Policy -->
+            <div class="section">
+                <h2 class="section-title">Data Retention Policy</h2>
+                <p class="section-content">
+                    The Service Provider will retain User Provided data for as long as you use the Application and for a reasonable time thereafter. If you'd like them to delete User Provided Data that you have provided via the Application, please contact them at lakshyasharma11x@gmail.com and they will respond in a reasonable time.
+                </p>
+            </div>
+
+            <!-- Children -->
+            <div class="section">
+                <h2 class="section-title">Children</h2>
+                <p class="section-content">
+                    The Service Provider does not use the Application to knowingly solicit data from or market to children under the age of 13.
+                </p>
+                <p class="section-content" style="margin-top: 1rem;">
+                    The Service Provider does not knowingly collect personally identifiable information from children. The Service Provider encourages all children to never submit any personally identifiable information through the Application and/or Services. The Service Provider encourage parents and legal guardians to monitor their children's Internet usage and to help enforce this Policy by instructing their children never to provide personally identifiable information through the Application and/or Services without their permission. If you have reason to believe that a child has provided personally identifiable information to the Service Provider through the Application and/or Services, please contact the Service Provider (lakshyasharma11x@gmail.com) so that they will be able to take the necessary actions. You must also be at least 16 years of age to consent to the processing of your personally identifiable information in your country (in some countries we may allow your parent or guardian to do so on your behalf).
+                </p>
+            </div>
+
+            <!-- Security -->
+            <div class="section">
+                <h2 class="section-title">Security</h2>
+                <p class="section-content">
+                    The Service Provider is concerned about safeguarding the confidentiality of your information. The Service Provider provides physical, electronic, and procedural safeguards to protect information the Service Provider processes and maintains.
+                </p>
+            </div>
+
+            <!-- Changes -->
+            <div class="section">
+                <h2 class="section-title">Changes</h2>
+                <p class="section-content">
+                    This Privacy Policy may be updated from time to time for any reason. The Service Provider will notify you of any changes to the Privacy Policy by updating this page with the new Privacy Policy. You are advised to consult this Privacy Policy regularly for any changes, as continued use is deemed approval of all changes.
+                </p>
+                <div class="highlight-box">
+                    <strong>This privacy policy is effective as of 2025-10-25</strong>
+                </div>
+            </div>
+
+            <!-- Your Consent -->
+            <div class="section">
+                <h2 class="section-title">Your Consent</h2>
+                <p class="section-content">
+                    By using the Application, you are consenting to the processing of your information as set forth in this Privacy Policy now and as amended by us.
+                </p>
+            </div>
+
+            <!-- Contact Us -->
+            <div class="section">
+                <h2 class="section-title">Contact Us</h2>
+                <p class="section-content">
+                    If you have any questions regarding privacy while using the Application, or have questions about the practices, please contact the Service Provider via email at lakshyasharma11x@gmail.com.
+                </p>
+            </div>
+
+            <!-- Last Updated -->
+            <div class="last-updated">
+                Last Updated: October 25, 2025
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-links">
+            <span class="footer-link">Terms of Service</span>
+            <span class="footer-link">Contact Us</span>
+            <span class="footer-link">Help Center</span>
+            <span class="footer-link">About</span>
+        </div>
+        <p>© 2025 Learn Python Programming. All rights reserved.</p>
+    </footer>
+
+    <script>
+        let appState = {
+            isDark: true,
+            fontSize: 16
+        };
+
+        function init() {
+            loadSettings();
+        }
+
+        function loadSettings() {
+            try {
+                const savedTheme = localStorage.getItem('pythonAppTheme');
+                const savedFontSize = localStorage.getItem('pythonAppFontSize');
+                
+                if (savedTheme === 'light') {
+                    appState.isDark = false;
+                    document.body.className = 'light-mode';
+                    document.getElementById('theme-icon').textContent = '🌙';
+                }
+                
+                if (savedFontSize) {
+                    appState.fontSize = parseInt(savedFontSize);
+                    changeFontSize(appState.fontSize);
+                }
+            } catch (e) {
+                console.log('Settings load error:', e);
+            }
+        }
+
+        function toggleTheme() {
+            appState.isDark = !appState.isDark;
+            document.body.className = appState.isDark ? 'dark-mode' : 'light-mode';
+            document.getElementById('theme-icon').textContent = appState.isDark ? '☀️' : '🌙';
+            try {
+                localStorage.setItem('pythonAppTheme', appState.isDark ? 'dark' : 'light');
+            } catch (e) {
+                console.log('Theme save error:', e);
+            }
+        }
+
+        function openFontModal() {
+            document.querySelector('.font-modal').classList.add('show');
+            document.querySelector('.modal-overlay').classList.add('show');
+        }
+
+        function closeFontModal() {
+            document.querySelector('.font-modal').classList.remove('show');
+            document.querySelector('.modal-overlay').classList.remove('show');
+        }
+
+        function changeFontSize(size) {
+            appState.fontSize = parseInt(size);
+            document.documentElement.style.setProperty('--font-size', `${size}px`);
+            document.getElementById('current-size').textContent = `${size}px`;
+            document.querySelector('.font-slider').value = size;
+            try {
+                localStorage.setItem('pythonAppFontSize', size);
+            } catch (e) {
+                console.log('Font size save error:', e);
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
